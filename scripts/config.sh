@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Shared settings for this deployment checkout. config.env stays local.
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+if [[ -f "$ROOT/config.env" ]]; then
+    set -a
+    source "$ROOT/config.env"
+    set +a
+fi
+UV_BIN="${UV_BIN:-uv}"
+PYTHON_VERSION="${PYTHON_VERSION:-3.10}"
+PYPI_INDEX_URL="${PYPI_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple}"
+GPU_DEVICES="${GPU_DEVICES:-0,1}"
+API_HOST="${API_HOST:-127.0.0.1}"
+API_PORT="${API_PORT:-8001}"
+RELAY_PORT="${RELAY_PORT:-18001}"
+GPU_MEMORY_UTILIZATION="${GPU_MEMORY_UTILIZATION:-0.65}"
+MIN_FREE_MEMORY_MIB="${MIN_FREE_MEMORY_MIB:-57344}"
+MAX_MODEL_LEN="${MAX_MODEL_LEN:-262144}"
+MAX_NUM_SEQS="${MAX_NUM_SEQS:-2}"
+MAX_NUM_BATCHED_TOKENS="${MAX_NUM_BATCHED_TOKENS:-4096}"
+RUN_LONG_CONTEXT_CHECK="${RUN_LONG_CONTEXT_CHECK:-1}"
+RUN_BENCHMARK_CHECKS="${RUN_BENCHMARK_CHECKS:-0}"
+BENCHMARK_PYTHON="${BENCHMARK_PYTHON:-python}"
+export API_HOST API_PORT RELAY_PORT MAX_MODEL_LEN

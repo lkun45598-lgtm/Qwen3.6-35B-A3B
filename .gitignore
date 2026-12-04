@@ -1,0 +1,19 @@
+# Local settings and credentials
+config.env
+.env
+api.key
+*.key
+*.pem
+
+# Downloaded weights, environments and runtime state
+.venv/
+model/
+models/
+cache/
+logs/
+tmp/
+handoff/
+docker-bridge.ip
+deployment.json
+__pycache__/
+*.py[cod]
